@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015459-4CA2-ArcherLaudoneThetaFifthIterate231312",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pattern $\\sigma\\in\\{231,312\\}$ and each integer $n\\geq 0$, let $S_n$ denote the permutations of $[n]=\\{1,\\ldots,n\\}$. Write $\\theta:S_n\\to S_n$ for the fundamental bijection. Define\n\n$$f_n^5(\\sigma)=\\#\\{\\pi\\in S_n:\\pi\\text{ avoids }\\sigma,\\ \\theta^5(\\pi)=\\pi\\},\\qquad F_\\sigma^5(x)=\\sum_{n\\geq 0}f_n^5(\\sigma)x^n.$$\n\nProve the following identity for each of the two patterns:\n\n$$F_\\sigma^5(x)=\\frac{1}{1-x-x^2}.$$",
+          "title": "Archer–Laudone Conjecture 5.6 on 231- and 312-avoiders fixed by the fifth iterate",
+          "value": "This formula would enumerate the avoiders fixed by the fifth iterate at every size for each pattern and establish a Fibonacci recurrence for both classes."
+        },
+        "zh": {
+          "statement": "对每个模式 $\\sigma\\in\\{231,312\\}$ 及每个整数 $n\\geq 0$，令 $S_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 上的全体排列，令 $\\theta:S_n\\to S_n$ 为基本双射。定义\n\n$$f_n^5(\\sigma)=\\#\\{\\pi\\in S_n:\\pi\\text{ 规避 }\\sigma,\\ \\theta^5(\\pi)=\\pi\\},\\qquad F_\\sigma^5(x)=\\sum_{n\\geq 0}f_n^5(\\sigma)x^n.$$\n\n证明两种模式分别满足下式。\n\n$$F_\\sigma^5(x)=\\frac{1}{1-x-x^2}.$$",
+          "title": "Archer–Laudone 猜想 5.6 的五次迭代公式（模式 231 和 312）",
+          "value": "该公式将给出两种模式分别在所有排列长度下被第五次迭代固定的规避排列计数，并建立同一个斐波那契递推关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, page 19, Conjecture 5.6, the third displayed formula, for the fifth iterate and both patterns 231 and 312.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone explicitly conjectured the fifth-iterate formula in their 2024 preprint. Their Theorem 5.1 establishes the first-iterate Fibonacci enumeration for these patterns.",
+        "revision": "9f0fe5dce7ea799ec790839a3cd0817412ff8751",
+        "sha256": "89a2917fd363cb535913610ca70c24fea16909e31edadb35721c2da81c1f2f3b"
+      },
+      "state": "preparing",
+      "target_digest": "2d9c05815b45d82462be1ab0f08539cdea62e450f9efd51d524b32ba8bea40b2"
+    }
+  }
 }
