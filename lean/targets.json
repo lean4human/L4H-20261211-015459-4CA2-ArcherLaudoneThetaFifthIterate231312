@@ -24,6 +24,30 @@
           "value": "该公式将给出两种模式分别在所有排列长度下被第五次迭代固定的规避排列计数，并建立同一个斐波那契递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation is counted once at degree zero. Lengths below three have no classical occurrence, and cycles of length one remain in the flattened cycle word.",
+        "correspondence": {
+          "conclusion": "For each pattern the series times one minus the indeterminate minus its square equals one in the integer formal power series ring.",
+          "correspondence": "Lists encode one-line permutations. Ordered sublists encode pattern occurrences via increasing ranks. Iteration and finite cardinality implement the coefficient count, and the denominator is a unit.",
+          "definitions": "Section 2 defines the fundamental bijection by standard cycle form and containment by relative order in a subsequence. Section 5 defines fixed avoiders and their ordinary series.",
+          "hypotheses": "The coefficient at every nonnegative size counts permutations of the initial interval that avoid the chosen pattern and return after five applications of the bijection.",
+          "reviewer": "site-review-FfygHitXN-cnxXD_I0QceT_tc24ix0Iv3bqk7SOiY_o",
+          "scope": "This is the complete fifth-iterate display for both patterns. The first and second displays concern the third and fourth iterates. General rationality is a separate claim.",
+          "source_statement": "The third display of Conjecture 5.6 on page 19 of arXiv version one gives the fifth-iterate formula for both patterns 231 and 312."
+        },
+        "dependencies": "The frozen file imports Mathlib for finite lists, function iteration, set cardinality and integer power series. The question is attributable to Archer and Laudone.",
+        "domains": "The sizes are all natural numbers, labels run from one through the size, and the quantified patterns are the two listed length-three rank permutations.",
+        "evidence": {
+          "audit_sha256": "f23e6f6056fec3b148fa264e5ffdbba1808093da652161631231c0a095806b0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bd07ae399bcfe252d2982c6c576a5aa27e68f4adbbb3b35472ca02fab79b883"
+        },
+        "nonvacuity": "For every size the identity permutation is fixed by the fundamental bijection and avoids both patterns, so every counting set is inhabited.",
+        "preparer": "site-publication-9f0fe5dce7ea799ec790839a3cd0817412ff8751",
+        "reviewer": "site-review-FfygHitXN-cnxXD_I0QceT_tc24ix0Iv3bqk7SOiY_o",
+        "source_sha256": "89a2917fd363cb535913610ca70c24fea16909e31edadb35721c2da81c1f2f3b",
+        "target_digest": "2d9c05815b45d82462be1ab0f08539cdea62e450f9efd51d524b32ba8bea40b2"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "9f0fe5dce7ea799ec790839a3cd0817412ff8751",
         "sha256": "89a2917fd363cb535913610ca70c24fea16909e31edadb35721c2da81c1f2f3b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d9c05815b45d82462be1ab0f08539cdea62e450f9efd51d524b32ba8bea40b2"
     }
   }
