@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the label list is empty, and its only list permutation is the empty list.",
+      "clause": "permutation-domain",
+      "conclusion": "The claim gives a separate equality of entire series for each pattern, hence constrains its count at every size.",
+      "definitions": "The permutation predicate selects lists that permute the increasing list of labels from one through the given size.",
+      "dependencies": "List ranges and list permutation supply the domain, while the power series constructor supplies the size index.",
+      "hypotheses": "The universe of lists is narrowed by list permutation, so membership forces the correct length and one occurrence of each label.",
+      "nonvacuity": "Both specified patterns belong to the quantified set, and the identity permutation exists at every size.",
+      "quantifiers": "The outer quantifier ranges over each of the two patterns, and the coefficient constructor ranges over every natural number as a size.",
+      "scope_and_credit": "Section 2 supplies the symmetric group convention. Section 5 and the third display of Conjecture 5.6 supply the size and pattern quantification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cycle contributes its starting label once. For the empty list the range and the concatenation are both empty.",
+      "clause": "fundamental-bijection",
+      "conclusion": "Choosing the largest label of each cycle, then concatenating cycles in increasing leader order, yields the paper’s one-line map.",
+      "definitions": "One-based lookup gives the image of a label. Iteration until the first return reads the cycle, including its initial label.",
+      "dependencies": "List lookup with a default, finite ranges, function iteration and list flattening implement the cycle algorithm.",
+      "hypotheses": "On a list permutation every lookup at a cycle label is in range, and each cycle returns within the length of the list.",
+      "nonvacuity": "Every nonempty permutation decomposes into cycles, each with a unique largest label selected by the filter.",
+      "quantifiers": "For each valid permutation list the candidate leaders run over its labels, and each maximum test ranges over one cycle.",
+      "scope_and_credit": "Archer and Laudone state the map and standard cycle convention in Section 2. Section 5 defines repeated composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lists of length less than three, a sublist with all three assigned values is impossible.",
+      "clause": "classical-avoidance",
+      "conclusion": "Negating the occurrence predicate excludes precisely the classical subsequences having the specified relative order.",
+      "definitions": "Mapping the ranks of the pattern to increasing values turns a relative-order occurrence into a plain ordered sublist.",
+      "dependencies": "Natural-number order fixes the rank order, and list sublist membership represents increasing positions.",
+      "hypotheses": "The pattern is one of the two permutations of the three ranks and the candidate list is a permutation with distinct entries.",
+      "nonvacuity": "Subsequence membership permits gaps. The pattern list itself is a witness that the containment predicate can hold.",
+      "quantifiers": "For either length-three pattern an occurrence exists exactly when a strictly increasing assignment of its three ranks appears in order.",
+      "scope_and_credit": "Section 2 defines classical containment. The frozen count uses its negation on the initial permutation, as in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list returns to itself under the map and cannot have a length-three occurrence, so it contributes once.",
+      "clause": "fifth-iterate-fixed-count",
+      "conclusion": "The cardinality gives the number of permutations counted in the paper, including any with least period one or five.",
+      "definitions": "The fixed-avoider set is the intersection of the permutation domain, the avoidance predicate, and the fifth-return condition.",
+      "dependencies": "The finite set of list permutations bounds the comprehension, so the set cardinality is the ordinary finite count.",
+      "hypotheses": "Avoidance is tested on the list itself. Function iteration composes the same map five times and compares with the input.",
+      "nonvacuity": "The identity permutation at each size avoids both patterns and returns under the map, providing an element of each counting set.",
+      "quantifiers": "For each size and each of the two patterns the comprehension ranges over all one-line permutations of the given label set.",
+      "scope_and_credit": "The opening of Section 5 defines fixed avoiders. The third display of Conjecture 5.6 selects exactly the fifth return.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the sole fixed avoider is the empty list for both patterns, giving constant coefficient one.",
+      "clause": "ordinary-series-and-constant-term",
+      "conclusion": "These coefficients form the ordinary generating function used in Section 5, with degree equal to permutation size.",
+      "definitions": "The coefficient at each degree is the integer cast of the cardinality of the corresponding set of fixed avoiders.",
+      "dependencies": "Mathlib provides the set cardinality and the constructor for integer-coefficient formal power series.",
+      "hypotheses": "Each counting set is finite because it is contained in the finite set of lists permuting the prescribed labels.",
+      "nonvacuity": "The constant coefficient and the identity permutation at each size show that the counted classes are inhabited.",
+      "quantifiers": "The series constructor assigns one coefficient at each natural-number degree, separately for each of the two patterns.",
+      "scope_and_credit": "Section 5 starts its generating function at degree zero. The empty permutation implements that convention in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposed inverse has constant coefficient one, consistent with the two counting series at degree zero.",
+      "clause": "fifth-iterate-identity",
+      "conclusion": "The product with the multiplier equals one precisely when the series is its inverse, which is the displayed positive conjecture.",
+      "definitions": "The series variable is the formal indeterminate. The multiplier is one minus the indeterminate minus its square.",
+      "dependencies": "This algebraic equivalence uses the unit criterion for integer formal power series. The Lean target imports Mathlib.",
+      "hypotheses": "The multiplier has constant term one and is a unit in the integer formal power series ring, so multiplication clears the denominator.",
+      "nonvacuity": "The patterns and counting sets are inhabited, and higher coefficients still impose the conjectured recurrence at all sizes.",
+      "quantifiers": "The final universal statement applies the same equality independently to the two elements of the explicitly given pattern set.",
+      "scope_and_credit": "The third display of Archer and Laudone’s Conjecture 5.6 supplies this exact denominator. The registered team theorem covers the first display.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9bd07ae399bcfe252d2982c6c576a5aa27e68f4adbbb3b35472ca02fab79b883",
+  "repository": "lean4human/L4H-20261211-015459-4CA2-ArcherLaudoneThetaFifthIterate231312",
+  "reviewer_operation": "site-review-FfygHitXN-cnxXD_I0QceT_tc24ix0Iv3bqk7SOiY_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two pattern values, all sizes, the symmetric group domain, standard cycles, classical containment, fifth-return condition, finite counts, and ordinary series agree with Sections 2 and 5. The third display of Conjecture 5.6 is reproduced in full by the two unit-denominator identities. Its denominator has constant coefficient one, and degree zero counts the empty permutation. The third-iterate and fourth-iterate displays and the general rationality conjecture are separate questions.",
+  "source_digest": "89a2917fd363cb535913610ca70c24fea16909e31edadb35721c2da81c1f2f3b",
+  "target_id": "proposition"
+}
